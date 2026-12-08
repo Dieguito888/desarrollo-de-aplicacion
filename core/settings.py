@@ -37,11 +37,18 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # Librerías de terceros para API REST y comunicación con el Frontend (Vite.js)
+    'rest_framework',
+    'corsheaders',
+    # Apps propias del proyecto y del sistema de Control de Inventario y Préstamos
     'usuarios',
     'webapp',
-    ]
-
+    'activos',
+    'prestamos',
+]
 MIDDLEWARE = [
+    # CorsMiddleware debe ir antes de CommonMiddleware para permitir peticiones desde Vite.js
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -126,4 +133,21 @@ MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
+}
+# Dominios permitidos del frontend (React + Vite.js en desarrollo)
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+CORS_ALLOW_CREDENTIALS = True
+# Configuración base de Django REST Framework y permisos por defecto
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.SessionAuthentication",
+        "rest_framework.authentication.BasicAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        # Permite lectura general y exige autenticación para modificar datos por defecto
+        "rest_framework.permissions.IsAuthenticatedOrReadOnly",
+    ],
 }
